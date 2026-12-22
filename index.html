@@ -50,7 +50,7 @@ dialog button.row,dialog a.row{display:block;width:100%;font-size:1rem;text-deco
 @media(max-height:730px){article{padding-block:17px}.graph{max-height:19vh}h1,h2{font-size:2.16rem}.tag{margin-bottom:10px}p{margin-top:10px}.choice{padding:9px 12px;min-height:45px}.options{gap:7px;margin-top:12px}}
 @media(max-width:370px){.nav{padding:0 9px;gap:2px}article{padding-inline:16px}#next{padding:0 16px}#count{margin:0 4px}.logo{font-size:1.18rem}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
-</style>
+.route ol{margin:10px 0 0;padding-left:1.34em}.route li{margin-top:9px;font-size:1rem}.route li::marker{font-weight:bold;color:var(--accent)}.tickerLinks{margin-top:8px;justify-content:flex-start;gap:10px}.tickerLinks a{display:block;padding:11px 13px;font-size:1rem;font-weight:bold;border:1px solid var(--rule);border-radius:10px}summary{line-height:1.4}</style>
 </head><body>
 <header><div class="nav"><button class="logo" id="home" aria-label="Fund Scroll, first lesson"><svg width="27" height="28" viewBox="0 0 28 28" fill="#acfacb"><path d="M0 6 19 0v6L0 12zm0 9 26-8v6L0 21zm7 7 19-6v6L7 28z"/></svg>Fund Scroll</button><button class="icon" id="save" aria-label="Save this card"></button><button class="icon" id="share" aria-label="Share"></button></div><div id="progress"><div id="bar"></div></div></header>
 <main id="feed" tabindex="0" aria-label="Investing course"></main>
@@ -94,7 +94,7 @@ card('','Market drill  /  Imagine this','You’re down <em>$90,000.</em>',p('You
  ['About a 43% gain','<b>You got it.</b> Divide the $90,000 gap by what’s left, $210,000. You need 42.9% to get even.'],
  ['A 60% gain','<b>That would put you ahead.</b> A 60% bounce gets you to $336,000. A 42.9% gain gets you back to even.']
 ]);
-$('c0').querySelector('article').insertAdjacentHTML('beforeend',small(intro)+'<div style="font-size:.89rem;margin-top:10px;color:var(--mint)">Scroll to learn · 35 min + 8 min bonus</div>');
+$('c0').querySelector('article').insertAdjacentHTML('beforeend',small(intro)+'<div style="font-size:.89rem;margin-top:10px;color:var(--mint)">Scroll to learn · 35 min + 2 bonuses · 53 min total</div>');
 card('cream','Two investors, same loss','One has a problem <em>on Friday.</em>',p('Sam and Alex both own that fund. Sam has a decade before any planned withdrawals. Alex owes $60,000 at a house closing on Friday. All the cash is in the fund.')+p('Who has less room to wait?'),[
  ['Alex, the homebuyer','<b>Yes.</b> At $70 a share, Alex must sell about 857.14 shares to raise $60,000. At $100, it took only 600. Those extra shares miss any recovery.'],
  ['Sam, the long-term investor','<b>Look at the deadline.</b> Sam has time, though recovery is never guaranteed. Alex must sell at today’s price or find cash elsewhere.']
@@ -221,8 +221,8 @@ const bonusRefs=[
 ];
 const citation=i=>small('<a href="'+bonusRefs[i][1]+'" rel="noopener" target="_blank">'+bonusRefs[i][0]+'</a>');
 const toCard=(i,label)=>'<button class="action" data-go="'+i+'">'+label+'</button>';
-$('c'+planCard).querySelector('article').insertAdjacentHTML('beforeend',toCard(bonusStart,'Bonus · Five investing approaches'));
-chapterStart('Bonus · Five investing approaches',8);
+$('c'+planCard).querySelector('article').insertAdjacentHTML('beforeend',toCard(bonusStart,'Bonus 1 · Five investing approaches'));
+chapterStart('Bonus 1 · Five investing approaches',8);
 card('','Bonus  /  Dave Ramsey','Four funds. <em>How much in each?</em>',
  p('Dave Ramsey favors actively managed stock mutual funds. He divides retirement contributions equally across four categories. Try the same split on a sample balance.')+
  lab([['bonusCash','Sample balance',10000,500000,5000,300000]])+
@@ -270,6 +270,70 @@ card('green','Bonus  /  Takeaway','Which decision are you trying to make?',
  ['When will I spend the money?','Orman starts with the date you need cash. Test how many years of spending a reserve would cover before borrowing a mix like Buffett’s 90/10.'])+
  note('Finish this sentence in your plan. “The approach I’d borrow is ___ because ___. The risk I’d still face is ___.”')+
  toCard(planCard,'Revisit my plan')+'<div class="duo"><button id="bonusSources"><u>Sources</u></button><button id="bonusShare"><u>Share this course</u></button></div>'+small(intro));
+const mobileStart=cards.length;
+chapterStart('Bonus 2 · Schwab Mobile',10);
+const mobileRefs=[
+ ['Apple · Schwab Mobile version history','https://apps.apple.com/us/app/schwab-mobile-invest-trade/id407358186'],
+ ['Schwab · Search and quote details','https://www.schwab.com/content/how-to-research-stock-using-schwab-mobile'],
+ ['Schwab · Create a watchlist','https://www.schwab.com/content/how-to-set-up-watchlist-on-schwab-mobile'],
+ ['Schwab · Accounts, positions and orders','https://www.schwab.com/content/how-to-get-most-out-schwab-mobile'],
+ ['Schwab · Mobile trade ticket','https://www.schwab.com/content/how-to-place-a-trade-using-schwab-mobile'],
+ ['Schwab · Research a fund on the web','https://www.schwab.com/content/how-to-research-individual-fund-or-etf'],
+ ['Schwab · SCHZ bond fund data','https://www.schwabassetmanagement.com/products/schz?page=0']
+];
+const guide=i=>small('<a href="'+mobileRefs[i][1]+'" target="_blank" rel="noopener">'+mobileRefs[i][0]+'</a>');
+const route=(place,steps)=>'<div class="panel route"><div class="label">'+place+'</div><ol>'+steps.map(t=>'<li>'+t+'</li>').join('')+'</ol></div>';
+const tickers=names=>'<div class="duo tickerLinks">'+names.map(fund).join('')+'</div>';
+const mobileTag=t=>'Bonus 2  /  '+t;
+$('c'+(mobileStart-1)).querySelector('article').insertAdjacentHTML('beforeend',toCard(mobileStart,'Bonus 2 · Open the Schwab guide'));
+card('',mobileTag('iPhone field guide'),'Find it in <em>Schwab Mobile.</em>',
+ '<div class="panel"><div class="label">U.S. iPhone edition</div><h3 style="margin-top:8px">Version 16.11.0 · December 22, 2026</h3>'+small('App Store release dated December 2. Guide based on Schwab’s published instructions. Screens may vary by account and update.')+'</div>'+
+ p('Your mission is to compare SCHB, SCHG and SWTSX in ten minutes. Keep this lesson open and switch between apps. No trade required.')+
+ folds(['What if I don’t have a Schwab account?','Use the public fund links on the research cards. “In the app” identifies Schwab Mobile steps. “In Safari” identifies details you can verify on the fund company’s website.'])+
+ guide(0));
+card('green',mobileTag('In the app'),'Find the <em>right ticker.</em>',
+ route('In the app · Quote lookup',['Open Schwab Mobile and sign in. Tap <b>Search</b> near the upper right.','Enter <b>SCHB</b> and select Schwab U.S. Broad Market ETF. Confirm the full name on the quote.','Repeat with <b>SCHG</b> and <b>SWTSX</b>. Check whether the result is an ETF or mutual fund.'])+
+ p('One letter separates the broad ETF from the growth ETF. Which ticker targets large U.S. growth companies?')+guide(1),[
+ ['SCHG','<b>Yes.</b> SCHG is Schwab U.S. Large-Cap Growth ETF. It has a narrower job than SCHB.'],
+ ['SCHB','<b>Look at the last letter.</b> SCHB covers the broad market. SCHG targets large growth companies.'],
+ ['SWTSX','<b>That’s the mutual fund.</b> SWTSX tracks the total U.S. stock market. SCHG is the growth ETF.']
+]);
+card('cream',mobileTag('In the app'),'Save a shortlist <em>without buying.</em>',
+ route('In the app · Watchlist',['Tap <b>Watchlist</b>. If needed, open <b>Market</b> first.','Tap <b>…</b> at the top right, then <b>Create Watchlist</b>. Name it “Fund test” and tap <b>Save watchlist</b>.','Tap <b>Add Symbol</b>, enter SCHB and select the result. Use <b>+</b> for SCHG and SWTSX where supported.'])+
+ folds(['Already on the quote screen?','Look for Add to Watchlist, then select Fund test. If a symbol isn’t available, keep its ticker in Notes.'],['How do I change the columns?','Open the Custom tab on your watchlist. Pick the available fields you want to see. The Heatmap shows price moves, which tell you little about long-term fund fit.'])+guide(2));
+card('peach',mobileTag('In the app'),'Read the quote like a receipt.',
+ route('In the app · SCHB',['Open <b>SCHB</b> from Search or Watchlist. Find <b>Quote Details</b>.','Look below the chart for <b>Quote Summary</b>. For ETFs, look for the bid, ask and volume. Check the quote time.','Tap the chart to change the period. A price chart alone can leave out reinvested distributions.'])+
+ folds(['What should I calculate?','Subtract bid from ask. A $30.02 ask and $30.00 bid mean a two-cent spread, or $20 across 1,000 shares at unchanged quotes. In Safari, SCHB → Fund Details → Quote Details shows the 30-day median bid/ask spread.'],['Why does SWTSX look different?','A mutual fund gets the next calculated NAV. It has no intraday bid–ask spread. Don’t compare a mutual fund’s last NAV with an ETF’s live price to judge value.'])+guide(1));
+card('',mobileTag('Fund costs'),'Find the fee behind <em>the price.</em>',
+ p('On the app quote, look for an expense ratio. If you don’t see it, use the public fund links below. The detailed fields vary by security.')+
+ tickers(['SCHB','SWTSX','SCHG'])+
+ route('In Safari · Fund company page',['Open <b>Summary</b> and read <b>Objective</b>. Write down the index.','Under <b>Fund Details</b>, find <b>Total Expense Ratio</b> and <b>Portfolio Turnover Rate</b>.','Open <b>Documents</b>, then <b>View all documents</b>. In the summary prospectus, find fees, principal risks and portfolio managers.'])+
+ folds(['What should I write down?','For a 0.030% expense ratio, multiply $300,000 by 0.0003. That’s about $90 per year at a steady balance. Check loads and broker charges separately. For active funds, check manager start dates.']));
+card('green',mobileTag('Fund performance'),'Beat the right <em>benchmark?</em>',
+ route('In Safari · Open SWTSX below',['Find <b>Performance</b>. Choose the same period end for both rows.','In <b>Average Annual Returns</b>, read the <b>5 Year</b> column for the fund and the index under it.','Subtract the index return from the fund return. For an ETF, use its NAV row to check tracking.'])+
+ tickers(['SWTSX','SCHB'])+
+ folds(['Check against the course example','Through Sept. 30, 2026, SWTSX earned 12.56% annualized versus 12.58% for its index. That’s a tracking difference of −0.02 percentage points. Live numbers change.'],['Where can I compare other issuers?','On Schwab.com, open Research → Research Tools → ETFs or Mutual Funds. Search a ticker or use the screener. On the fund’s research page, expand Growth of $10,000 Investment to compare periods and funds.'])+guide(5));
+card('cream',mobileTag('Fund holdings'),'Find the overlap <em>by name.</em>',
+ p('The app’s Positions screen tells you which funds you own. To see which companies the funds own, open two fund pages in Safari.')+
+ tickers(['SCHB','SCHG'])+
+ route('In Safari · Compare two funds',['Open <b>Portfolio</b>, then <b>Top Holdings</b>. Pick a company listed in both. Check the dates.','Compare the weights and scroll to <b>Sectors</b> to spot shared industry exposure.','Look under <b>Distributions</b> for past payouts and ex-dates. Check upcoming payouts separately before a taxable purchase.'])+
+ folds(['Try a 70/30 mix','If one company is 6% of the first fund and 12% of the second, its combined weight is 0.70 × 6% + 0.30 × 12% = 7.8%. These weights are fictional.']));
+card('peach',mobileTag('Bond fund check'),'Three numbers before you trust the yield.',
+ p('Find SCHZ in Schwab Mobile to confirm the fund name. Use its public page below for the bond details.')+
+ guide(6)+
+ route('In Safari · SCHZ',['In <b>Fund Details</b>, find <b>SEC Yield (30 Day)</b>. This is a recent income measure.','Find <b>Effective Duration</b> to estimate sensitivity to rate changes.','Under <b>Portfolio</b>, inspect <b>Credit Ratings</b>. Look for lower-rated debt and unrated holdings.'])+
+ folds(['What would a rate increase do?','Schwab reported 5.7 years of effective duration on November 30, 2026. A one-point increase in yields suggests roughly a 5.7% price drop before income, all else equal. It’s an estimate.']));
+card('green',mobileTag('In the app'),'What do you <em>already own?</em>',
+ route('In the app · Accounts',['Tap <b>Accounts</b>, then select the investment account you want to check.','Open <b>Positions</b>. Find the fund and its market value. Divide by the account total to estimate its weight.','Check <b>Gain or Loss</b> and <b>History</b>. Deposits, withdrawals and purchases can change your account value independently of returns.'])+
+ folds(['Where are dividend settings?','In Positions, tap a stock, ETF or mutual fund. Look for Manage Reinvestments. You can inspect the setting without changing it.'],['How do I use the course risk test?','Repeat across accounts. Use the dollar-weighted mix and include cash. A fund’s weight in one IRA can differ from its weight across your household.'])+guide(3));
+card('',mobileTag('In the app'),'The last screen <em>before a trade.</em>',
+ p('This is a reading exercise. You can finish here without entering a live order.')+
+ route('In the app · Know the stops',['Under <b>Trade</b>, distinguish <b>Stocks & ETFs</b> from <b>Mutual Funds</b>. Verify account and ticker.','On an actual order, check dollars versus shares, estimated cost, fees and any ETF order type, price and timing.','<b>Review Order</b> previews the details. Stop before <b>Place Order</b>. For existing trades, see <b>Trade → Order Status</b>.'])+
+ guide(4)+toCard(checkCard,'Use the fund checklist')+
+ '<div class="duo"><button id="mobileSources"><u>Sources</u></button><button id="mobileShare"><u>Share course</u></button></div>'+small(intro));
+$('mobileSources').onclick=sources;
+$('mobileShare').onclick=sharing;
+
 document.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>go(+b.dataset.go,true));
 $('bonusSources').onclick=sources;
 $('bonusShare').onclick=sharing;
@@ -286,7 +350,7 @@ function display(){
  $('save').setAttribute('aria-pressed',String(marked));
  $('bar').style.width=(current+1)/cards.length*100+'%';
  $('count').textContent=(current+1)+' / '+cards.length;
- $('next').textContent=current===cards.length-1?'Review':current===planCard?'Bonus':'Next';
+ $('next').textContent=current===cards.length-1?'Review':(current===planCard||current===mobileStart-1)?'Bonus':'Next';
  $('back').disabled=!current;
 }
 let timer;
@@ -308,15 +372,15 @@ $('close').onclick=()=>$('modal').close();
 $('modal').onclick=e=>{if(e.target===$('modal')&&e.clientX<$('modal').getBoundingClientRect().left)$('modal').close()};
 function list(){
  const row=(n,t)=>'<button class="row" data-jump="'+n+'">'+t+'</button>';
- openDialog('Fund Scroll',p('35 minutes of lessons plus an 8-minute bonus. Scroll, tap an answer, or jump to a lesson.')+'<div class="stack">'+chapters.map(c=>row(c.start,'<span class="duo">'+c.title+'<b>'+c.time+'m</b></span>')).join('')+row(checkCard,'Fund checklist')+row(planCard,'Investment plan template')+'</div><br><h3>Saved cards</h3>'+(state.marks.length?'<div class="stack">'+state.marks.map(i=>row(i,cards[i].title)).join('')+'</div>':small('Tap the bookmark icon on a card to save it here.'))+'<div class="duo"><button id="refs"><u>Sources</u></button><button id="reset"><u>Reset progress</u></button></div>'+small('Answers, bookmarks and progress stay in this browser when storage is available. Shared links include none of them.'));
+ openDialog('Fund Scroll',p('35 minutes of lessons plus two optional bonuses. About 53 minutes total. Scroll, tap an answer, or jump to a lesson.')+'<div class="stack">'+chapters.map(c=>row(c.start,'<span class="duo">'+c.title+'<b>'+c.time+'m</b></span>')).join('')+row(checkCard,'Fund checklist')+row(planCard,'Investment plan template')+'</div><br><h3>Saved cards</h3>'+(state.marks.length?'<div class="stack">'+state.marks.map(i=>row(i,cards[i].title)).join('')+'</div>':small('Tap the bookmark icon on a card to save it here.'))+'<div class="duo"><button id="refs"><u>Sources</u></button><button id="reset"><u>Reset progress</u></button></div>'+small('Answers, bookmarks and progress stay in this browser when storage is available. Shared links include none of them.'));
  $('refs').onclick=sources;$('reset').onclick=()=>{if(confirm('Clear your answers, bookmarks, checklist and reading position here?')){try{localStorage.removeItem('fundscroll-v1')}catch{}location.replace(location.pathname+'?restart=1#card-1');location.reload()}}
 }
 $('menu').onclick=list;$('next').onclick=()=>current===cards.length-1?list():go(current+1);$('back').onclick=()=>go(current-1);$('home').onclick=()=>go(0,true);
 $('legal').onclick=()=>openDialog('Disclaimer',p('<strong>'+intro+'</strong>')+p('Fund Scroll provides general U.S. financial education. It does not consider your circumstances or recommend buying, selling or holding any security. The funds, allocations and trades illustrate concepts.')+p('All investments involve risk, including loss of principal. Hypothetical scenarios do not limit potential losses. Past performance does not guarantee future results.')+p('Check current prospectuses and discuss personal decisions with a qualified financial or tax professional.')+small('December 2026 edition'));
 const sec='https://www.investor.gov/introduction-investing/',bulletin=sec+'general-resources/news-alerts/alerts-bulletins/investor-bulletins/';
 function sources(){
-const refs=[...bonusRefs,['SEC · Asset allocation',sec+'getting-started/asset-allocation'],['SEC · Mutual funds and ETFs',bulletin+'characteristics-mutual-funds-exchange-traded-funds'],['SEC · Fees and expenses',bulletin+'mutual-fund-and-etf-fees-and-expenses-investor-bulletin'],['SEC · Bond risks',sec+'investing-basics/glossary/bond-funds-and-income-funds'],['SEC · Order types',sec+'investing-basics/how-stock-markets-work/types-orders'],['FDIC · Deposit coverage','https://www.fdic.gov/sites/default/files/2024-05/deposit-insurance-at-a-glance-english.pdf'],['TreasuryDirect · Bills','https://www.treasurydirect.gov/marketable-securities/treasury-bills/'],['IRS · Mutual funds and tax','https://www.irs.gov/faqs/capital-gains-losses-and-sale-of-home/mutual-funds-costs-distributions-etc/mutual-funds-costs-distributions-etc'],['S&P DJI · U.S. Persistence Scorecard, year-end 2025','https://www.spglobal.com/spdji/en/spiva/article/us-persistence-scorecard/'],...['SCHB','SWTSX','SCHG'].map(k=>['Schwab · '+k,schwab+k.toLowerCase()])];
-openDialog('Sources',p('The comparison uses Schwab’s quarter-end NAV results through September 30, 2026. Fees were checked in December 2026. Issuer pages update over time.')+'<div class="stack">'+refs.map(([t,u])=>'<a class="row" target="_blank" rel="noopener" href="'+u+'">'+t+'</a>').join('')+'</div>')
+const refs=[...mobileRefs,...bonusRefs,['SEC · Asset allocation',sec+'getting-started/asset-allocation'],['SEC · Mutual funds and ETFs',bulletin+'characteristics-mutual-funds-exchange-traded-funds'],['SEC · Fees and expenses',bulletin+'mutual-fund-and-etf-fees-and-expenses-investor-bulletin'],['SEC · Bond risks',sec+'investing-basics/glossary/bond-funds-and-income-funds'],['SEC · Order types',sec+'investing-basics/how-stock-markets-work/types-orders'],['FDIC · Deposit coverage','https://www.fdic.gov/sites/default/files/2024-05/deposit-insurance-at-a-glance-english.pdf'],['TreasuryDirect · Bills','https://www.treasurydirect.gov/marketable-securities/treasury-bills/'],['IRS · Mutual funds and tax','https://www.irs.gov/faqs/capital-gains-losses-and-sale-of-home/mutual-funds-costs-distributions-etc/mutual-funds-costs-distributions-etc'],['S&P DJI · U.S. Persistence Scorecard, year-end 2025','https://www.spglobal.com/spdji/en/spiva/article/us-persistence-scorecard/'],...['SCHB','SWTSX','SCHG'].map(k=>['Schwab · '+k,schwab+k.toLowerCase()])];
+openDialog('Sources',p('Schwab Mobile for iPhone · 16.11.0 · December 22, 2026. The comparison uses Schwab’s quarter-end NAV results through September 30, 2026. Fees were checked in December 2026. Issuer pages update over time.')+'<div class="stack">'+refs.map(([t,u])=>'<a class="row" target="_blank" rel="noopener" href="'+u+'">'+t+'</a>').join('')+'</div>')
 }
 $('sources').onclick=sources;
 const base=location.origin+location.pathname;
