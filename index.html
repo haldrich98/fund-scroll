@@ -1,0 +1,275 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Fund Scroll · A pocket course in investing</title>
+<meta name="description" content="Pick a real fund, test a market crash and uncover the cost of fees in a short, interactive course on ETFs and mutual funds.">
+<meta name="theme-color" content="#102220">
+<style>
+*{box-sizing:border-box}
+:root{--dark:#102220;--mint:#acfacb;--paper:#fbf8ee;--hot:#ff8969;--h:calc(64px + env(safe-area-inset-top));--f:calc(63px + env(safe-area-inset-bottom))}
+body{margin:0;font:1.075rem/1.43 -apple-system,BlinkMacSystemFont,'Segoe UI',Arial,sans-serif;background:var(--dark);color:var(--paper);-webkit-font-smoothing:antialiased}
+button,input,select,textarea{font:inherit;accent-color:var(--accent);color:inherit}button,a{touch-action:manipulation}button{cursor:pointer;padding:0;border:0;background:none;min-height:44px}button:disabled{opacity:.35;cursor:default}svg{vertical-align:middle}
+header,footer{position:fixed;left:0;width:100%;z-index:3;background:var(--dark)}
+header{top:0;height:var(--h);padding-top:env(safe-area-inset-top)}footer{bottom:0;height:var(--f);border-top:1px solid #ffffff25}
+.nav{max-width:760px;margin:auto;display:flex;align-items:center;padding:0 16px;height:61px;gap:6px}
+.logo{font-size:1.36rem;font-weight:850;letter-spacing:-1px;margin-right:auto}.logo svg{margin-right:8px}
+.icon{width:44px;border-radius:50%}.icon:hover,.icon:focus-visible{background:#8883}
+#progress{height:3px;background:#ffffff20}#bar{background:var(--mint);height:100%;transition:width .24s}
+#feed{position:fixed;inset:var(--h) 0 var(--f);overflow-y:auto;scroll-snap-type:y mandatory;overscroll-behavior-y:contain;scrollbar-width:none}#feed::-webkit-scrollbar{display:none}
+section{min-height:100%;scroll-snap-align:start;scroll-snap-stop:always;display:flex;align-items:center;justify-content:center;--accent:var(--mint);--panel:#ffffff0e;--rule:#ffffff40;--inv:var(--dark)}
+.cream,.green,.peach,dialog{color:var(--dark);background:var(--paper);--accent:#095d44;--panel:#14362909;--rule:#10222044;--inv:var(--paper)}
+.green{background:#cff6d8}.peach{background:#ffdbbf}
+article{width:min(100%,590px);padding:clamp(20px,4vh,44px) clamp(22px,5vw,34px);margin:auto}
+.tag,.mono,small,.label{font-family:ui-monospace,'SFMono-Regular',Consolas,'Liberation Mono',monospace}.tag,.label{font-weight:bold;font-size:.78rem;letter-spacing:.075em;text-transform:uppercase;color:var(--accent)}
+.tag{display:flex;align-items:center;gap:9px;margin-bottom:16px}.tag:before{content:'';width:19px;height:3px;background:currentColor}
+h1,h2,h3,p{margin:0}h1,h2{font:normal clamp(2.26rem,6.6vw,3.55rem)/1.015 Georgia,'Times New Roman',serif;letter-spacing:-.046em;text-wrap:balance}em{color:var(--accent)}h3{font-size:1.12rem;line-height:1.27}
+p{margin-top:14px;text-wrap:pretty}strong{font-weight:720}small{display:block;font-size:.81rem;line-height:1.45;opacity:.82;margin-top:14px}
+.graph{display:block;width:100%;margin:15px 0 4px;max-height:23vh}.drop{stroke-dasharray:580;animation:draw 1.55s ease-out both}@keyframes draw{from{stroke-dashoffset:580}to{stroke-dashoffset:0}}
+.options,.stack{display:grid;gap:9px;margin-top:15px}.choice,.action,details,.row{border:1px solid var(--rule);background:var(--panel);border-radius:13px;text-align:left;min-height:50px;padding:12px 15px}
+.choice{display:flex;align-items:center;gap:12px;font-size:1rem;font-weight:600}.choice:before{content:'';width:14px;height:14px;border:1.5px solid currentColor;border-radius:50%;flex:none}
+.choice[aria-pressed=true],.action{background:var(--accent);color:var(--inv)}.choice[aria-pressed=true]:before{background:currentColor;box-shadow:inset 0 0 0 3px var(--accent)}
+.action{text-align:center;font-weight:700;display:block;width:100%;margin-top:14px}
+.feedback{border-left:3px solid var(--accent);padding:0 0 0 14px;margin:16px 0 4px;font-size:1.02rem;animation:fade .22s ease-out}.feedback b{color:var(--accent)}
+@keyframes fade{from{opacity:0;transform:translateY(6px)}}
+summary{font-weight:700;cursor:pointer}details p{font-size:1rem;margin-top:8px}
+.feature{font-size:clamp(2.9rem,10vw,4.7rem);font-weight:750;line-height:1.08;letter-spacing:-.055em;margin:15px 0 6px;font-variant-numeric:tabular-nums}
+.panel{background:var(--panel);padding:16px;border-radius:16px;margin:18px 0;border:1px solid var(--rule)}
+.duo{display:flex;align-items:center;justify-content:space-between;gap:8px}
+input[type=range]{width:100%;height:32px;margin:3px 0 8px;cursor:pointer}label{display:block;font-size:1rem}
+.track{height:14px;border-radius:4px;background:var(--rule);overflow:hidden;margin:7px 0 14px}.track i{display:block;height:100%;background:var(--accent)}.track:last-child{margin-bottom:0}
+table{width:100%;border-collapse:collapse;margin:14px 0;font-size:1rem;font-variant-numeric:tabular-nums}td,th{padding:10px 0;text-align:right;border-bottom:1px solid var(--rule)}td:first-child,th:first-child{text-align:left;font-weight:700}th{font-size:.89rem;color:var(--accent)}
+a{color:var(--accent);text-underline-offset:4px}
+#menu{font-size:.95rem;display:flex;align-items:center;gap:9px;font-weight:650;margin-right:auto}#count{opacity:.84;font-size:.84rem;margin:0 8px}
+#next{background:var(--mint);border-radius:23px;color:var(--dark);font-weight:700;padding:0 22px;font-size:1rem}
+dialog{position:fixed;inset:0;margin:auto;width:min(94%,490px);padding:21px;border-radius:22px;border:none;max-height:84dvh;overscroll-behavior:contain}
+dialog::backdrop{background:#04130fcc}dialog h2{font-size:2rem}
+dialog button.row,dialog a.row{display:block;width:100%;font-size:1rem;text-decoration:none}dialog input{width:100%;padding:10px;font-size:16px;margin:10px 0;background:transparent;border:1px solid var(--rule);border-radius:8px}
+#toast{position:fixed;bottom:calc(var(--f) + 10px);left:50%;transform:translateX(-50%);background:var(--mint);color:var(--dark);padding:9px 15px;font-size:.94rem;font-weight:650;border-radius:12px;z-index:4;white-space:nowrap;pointer-events:none}
+.check{display:flex;gap:12px;align-items:center;min-height:48px;border-bottom:1px solid var(--rule)}.check input{width:21px;height:21px;flex:none}
+.pills{display:flex;padding:4px;border-radius:25px;background:var(--panel);border:1px solid var(--rule);margin-top:15px}.pills button{flex:1;font-size:.96rem;font-weight:bold;border-radius:22px}.pills button.on{background:var(--accent);color:var(--inv)}
+@media(max-height:730px){article{padding-block:17px}.graph{max-height:19vh}h1,h2{font-size:2.16rem}.tag{margin-bottom:10px}p{margin-top:10px}.choice{padding:9px 12px;min-height:45px}.options{gap:7px;margin-top:12px}}
+@media(max-width:370px){.nav{padding:0 9px;gap:2px}article{padding-inline:16px}#next{padding:0 16px}#count{margin:0 4px}.logo{font-size:1.18rem}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head><body>
+<header><div class="nav"><button class="logo" id="home" aria-label="Fund Scroll, first lesson"><svg width="27" height="28" viewBox="0 0 28 28" fill="#acfacb"><path d="M0 6 19 0v6L0 12zm0 9 26-8v6L0 21zm7 7 19-6v6L7 28z"/></svg>Fund Scroll</button><button class="icon" id="save" aria-label="Save this card"></button><button class="icon" id="share" aria-label="Share"></button></div><div id="progress"><div id="bar"></div></div></header>
+<main id="feed" tabindex="0" aria-label="Investing course"></main>
+<footer><div class="nav"><div style="margin-right:auto"><button id="menu" style="min-height:28px">Lessons</button><button style="min-height:22px;display:block;font-size:.77rem;color:#acfacb;text-decoration:underline" id="legal">Not investment advice</button></div><span class="mono" id="count"></span><button class="icon" id="back" aria-label="Previous card"></button><button id="next">Next</button></div></footer>
+<dialog id="modal"><div class="duo"><h2 id="mt"></h2><button id="close" class="icon" aria-label="Close"></button></div><div id="body"></div></dialog>
+<div hidden id="toast" role="status"></div>
+<script>
+'use strict';
+const $=s=>document.getElementById(s),usd=n=>Math.round(n).toLocaleString('en-US',{style:'currency',currency:'USD',maximumFractionDigits:0}),feed=$('feed'),cards=[],chapters=[];
+const intro='For education only. This is not investment advice.';
+let state={answers:{},marks:[],checks:[],pos:0},current=0,chapter=-1;
+try{Object.assign(state,JSON.parse(localStorage.getItem('fundscroll-v1')||'{}'))}catch{}
+function persist(){try{localStorage.setItem('fundscroll-v1',JSON.stringify(state));return true}catch{return false}}
+function chapterStart(title,time){chapter++;chapters.push({title,time,start:cards.length})}
+const p=t=>'<p>'+t+'</p>',small=t=>'<small>'+t+'</small>',big=t=>'<div class="feature">'+t+'</div>',note=t=>'<div class="feedback">'+t+'</div>';
+function folds(...pairs){return '<div class="stack">'+pairs.map(([q,a])=>'<details><summary>'+q+'</summary>'+p(a)+'</details>').join('')+'</div>'}
+function table(...rows){return '<table>'+rows.map((r,i)=>'<tr>'+r.split('|').map(t=>i?'<td>'+t+'</td>':'<th>'+t+'</th>').join('')+'</tr>').join('')+'</table>'}
+function card(tone,label,title,content,quiz){
+ const id=cards.length;cards.push({title,chapter,quiz});const el=document.createElement('section');el.className=tone;el.id='c'+id;
+ const tag=id?'h2':'h1';
+ el.innerHTML='<article><div class="tag">'+label+'</div><'+tag+'>'+title+'</'+tag+'>'+content+(quiz?'<div class="options">'+quiz.map(([v],j)=>'<button class="choice" data-option="'+j+'" aria-pressed="false">'+v+'</button>').join('')+'</div><div aria-live="polite" id="reply'+id+'"></div>':'')+'</article>';
+ feed.append(el);
+ if(quiz){el.querySelectorAll('.choice').forEach((b,j)=>b.onclick=()=>answer(id,j,true));if(state.answers[id]!=null)answer(id,state.answers[id],false)}
+}
+function answer(i,j,move){
+ const box=$('reply'+i);state.answers[i]=j;
+ $('c'+i).querySelectorAll('.choice').forEach((b,k)=>b.setAttribute('aria-pressed',String(k===j)));
+ box.innerHTML=note(cards[i].quiz[j][1]);
+ if(move){persist();reveal(box)}
+}
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+function reveal(el){requestAnimationFrame(()=>{const gap=el.getBoundingClientRect().bottom-feed.getBoundingClientRect().bottom;if(gap>0)feed.scrollBy({top:gap+22,behavior:reduce?'instant':'smooth'})})}
+function range(id,label,min,max,step,value){return '<label for="'+id+'"><span class="duo">'+label+'<b id="'+id+'Val"></b></span><input type="range" min="'+min+'" max="'+max+'" step="'+step+'" value="'+value+'" id="'+id+'"></label>'}
+function lab(ranges,fn){const id='lab'+cards.length;return '<div class="panel">'+ranges.map(r=>range(...r)).join('')+'<div aria-live="polite" id="'+id+'"></div></div>'}
+function runLab(ids,fn){const target=$('lab'+(cards.length-1));function update(){const vals=ids.map(id=>{let n=+$(id).value;$(id+'Val').textContent=id==='fee'?n.toFixed(2)+'%':id==='capital'||id==='pot'?usd(n):n+'%';return n});target.innerHTML=fn(...vals)}ids.forEach(id=>$(id).oninput=update);update()}
+function bar(label,value,width,fill='var(--accent)'){return '<div class="duo"><span>'+label+'</span><b>'+value+'</b></div><div class="track"><i style="background:'+fill+';width:'+width+'%"></i></div>'}
+const chart='<svg class="graph" viewBox="0 0 340 152" role="img" aria-label="Hypothetical account falls from 300,000 dollars to 210,000 dollars."><defs><linearGradient id="wash" x2="0" y2="1"><stop stop-color="#ff8969" stop-opacity=".34"/><stop offset="1" stop-color="#ff8969" stop-opacity="0"/></linearGradient><pattern id="grid" width="16" height="16" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r=".9" fill="#ffffff38"/></pattern><path id="path" d="M6 38L21 33 32 43 51 37 59 47 81 40 94 53 102 47 118 69 133 62 144 77 153 73 169 92 188 78 207 102 220 95 243 114 255 107 267 128 289 119 307 132 332 121"/></defs><rect width="340" height="150" fill="url(#grid)"/><path d="M6 38L21 33 32 43 51 37 59 47 81 40 94 53 102 47 118 69 133 62 144 77 153 73 169 92 188 78 207 102 220 95 243 114 255 107 267 128 289 119 307 132 332 121V152H6Z" fill="url(#wash)"/><use href="#path" stroke="#ff8969" fill="none" stroke-width="3.4" stroke-linejoin="round" class="drop"/><g fill="#ff8969"><circle cx="6" cy="38" r="5"/><circle cx="332" cy="121" r="6"/></g><g font-family="Arial,sans-serif" font-weight="bold"><text x="2" y="21" fill="#fbf8ee" font-size="16">$300,000</text><text x="337" y="103" text-anchor="end" fill="#ffae91" font-size="18">$210,000</text><g transform="translate(245,14) rotate(-9)"><rect width="85" height="43" rx="9" fill="#ff8969"/><text x="42" y="30" font-size="25" text-anchor="middle" fill="#102220">−30%</text></g></g></svg>';
+chapterStart('Surviving the drop',5);
+card('','Market drill  /  Imagine this','You’re down <em>$90,000.</em>',p('You open your brokerage app over coffee. Your stock fund has fallen 30% since its peak.')+chart+'<h3>What would it take to get even?</h3>',[
+ ['A 30% gain','<b>That’s the trap.</b> A 30% bounce on $210,000 brings you to $273,000. You’re still $27,000 short. You need about 42.9%.'],
+ ['About a 43% gain','<b>You got it.</b> Divide the $90,000 gap by what’s left, $210,000. You need 42.9% to get even.'],
+ ['A 60% gain','<b>That would put you ahead.</b> A 60% bounce gets you to $336,000. A 42.9% gain gets you back to even.']
+]);
+$('c0').querySelector('article').insertAdjacentHTML('beforeend',small(intro)+'<div style="font-size:.89rem;margin-top:10px;color:var(--mint)">Scroll for the next card · 35 minutes</div>');
+card('cream','Two investors, same loss','One has a problem <em>on Friday.</em>',p('Sam and Alex both own that fund. Sam has a decade before any planned withdrawals. Alex owes $60,000 at a house closing on Friday. All the cash is in the fund.')+p('Who has less room to wait?'),[
+ ['Alex, the homebuyer','<b>Yes.</b> At $70 a share, Alex must sell about 857.14 shares to raise $60,000. At $100, it took only 600. Those extra shares miss any recovery.'],
+ ['Sam, the long-term investor','<b>Look at the deadline.</b> Sam has time, though recovery is never guaranteed. Alex must sell at today’s price or find cash elsewhere.']
+]);
+card('green','The first decision','When do you need <em>the money?</em>',p('Pick a bill you absolutely have to pay. Give it a dollar amount and a date. If you can’t afford a shortfall, keep that obligation out of stocks.')+folds(
+ ['I need it soon.','Eligible bank deposits within FDIC limits can protect principal against bank failure. U.S. Treasury bills pay face value at maturity. Match the date to your bill. An early sale can lose money.'],
+ ['I have years to wait.','Diversified stocks can help grow purchasing power, but even a long holding period can end in a loss. At 3% annual inflation, idle cash loses about 14% of its buying power in five years.'],
+ ['I have no idea yet.','List emergency expenses, taxes and spending first. Include assets elsewhere in the household. Count each dollar only once.']
+)+small('Tap any line to open it. Bookmark a card to return to it later.'));
+card('peach','Spot the loophole','Two accounts. <em>One bank.</em>',p('You put $200,000 into checking and $200,000 into savings. Same FDIC-insured bank, just your name on both, same ownership category. No other deposits.')+p('How much is above the standard insurance limit?'),[
+ ['$0. They’re separate accounts.','<b>One limit covers both.</b> Eligible deposits are combined per depositor, per insured bank, per ownership category. $150,000 is above the $250,000 limit.'],
+ ['$150,000','<b>Right.</b> The standard limit is $250,000 per depositor, per insured bank, per ownership category. Remember existing balances and accrued interest. A money market mutual fund has no FDIC coverage.']
+]);
+card('','Try it  /  Stress test','Find your <em>stomach limit.</em>',p('Assume stocks fall 40% and bonds fall 10%. Drag the sliders. The rest of the portfolio is in bonds.')+lab([['capital','Starting value',10000,500000,5000,300000],['stocks','Stock share',0,100,5,60]])+p('At what dollar loss would your plans change? Write that number down before picking a fund.')+small('Hypothetical shock. Losses can be larger. These starting values are examples.'));
+runLab(['capital','stocks'],(v,s)=>{let l=v*(.1+.003*s);return '<div class="label">Illustrative loss</div><div class="feature" style="color:var(--hot)">−'+usd(l)+'</div>'+bar('Left over',usd(v-l),100-l/v*100)+small(s+'% stocks · '+(100-s)+'% bonds · '+(l/v*100).toFixed(1)+'% loss')});
+chapterStart('What you actually own',5);
+card('cream','The wrapper test','Which is safer, an ETF or a mutual fund?',p('One holds short-term U.S. Treasury bills. The other owns shares in a handful of biotech companies.'),[
+ ['The ETF','<b>Which one owns the bills?</b> ETF tells you how shares trade. Either fund could own the biotech stocks.'],
+ ['The mutual fund','<b>Which one owns the stocks?</b> Both types can hold narrowly focused investments. You need the portfolio.'],
+ ['I want to see inside first.','<b>Exactly.</b> Each fund pools money to buy a portfolio. Each share is a small slice. The underlying holdings tell you most about the risks.']
+]);
+card('green','Build a fund  /  Tap to unpack','Three questions cut through the jargon.',folds(
+ ['What does it own?','Stocks give you ownership in businesses. Bonds are loans. Cash covers near-term needs. A broad world stock fund spreads company and country risks but remains exposed to stock market losses.'],
+ ['Who picks the holdings?','Index funds follow a published recipe. Active funds rely on managers’ judgment. Either approach can come as an ETF or a mutual fund. A single-industry index can still be very concentrated.'],
+ ['How do I buy shares?','Mutual fund orders get the next calculated net asset value (NAV), generally after the market closes. NAV equals assets minus liabilities divided by shares. Exchange-traded funds (ETFs) trade throughout the day at market prices that may differ from NAV.']
+)+note('“Index ETF” answers two questions. You still need to know which index it follows.'));
+card('','Trade ticket  /  Simulation','The $40 cost of a <em>free trade.</em>',table('Bid · you sell|Ask · you buy','$49.98|$50.02')+p('You buy 1,000 ETF shares at the ask and sell immediately at the unchanged bid. Your broker charges no commission.')+folds(['Show me the receipt','You pay $50,020 and get $49,980 back. The four-cent bid–ask spread costs $40 on the round trip. A wider spread costs more.'],['Can I control the price?','A buy limit order sets the highest price you’ll accept. It may fill only partly or never fill. Review the order status before trying again.'])+small('When comparing similar ETFs, check their median spread and how far market prices stray from NAV.'));
+card('peach','Bond desk','“It pays 5%.” So how did I lose money?',p('Imagine a bond fund earned 5% in income but its shares lost 8% in value. Ignoring reinvestment, total return was about −3%.')+folds(
+ ['Rates went up.','When market yields rise, older lower-paying bonds become less attractive. A fund with six years of duration could lose roughly 6% in price if yields rise one percentage point, all else equal.'],
+ ['Borrowers got riskier.','A high yield can be compensation for default risk. Check the credit-quality breakdown. A 30-day SEC yield describes recent annualized income after expenses. It cannot predict total return.'],
+ ['Can I wait for maturity?','An ordinary bond fund continually replaces bonds. Unlike a single Treasury bill held to maturity, it has no fixed day when you get a stated face value back.']
+));
+chapterStart('How to shortlist funds',7);
+card('cream','Your first assignment','Hire a fund for <em>one job.</em>',p('You need a long-term holding that covers large, medium and small U.S. companies. You already have international stocks elsewhere.')+p('What’s the first filter you use?'),[
+ ['Best ten-year return','<b>You might hire the wrong specialist.</b> A tech fund can top the rankings while missing most of the market. Start with broad U.S. exposure.'],
+ ['Broad U.S. stock market','<b>That’s the job.</b> Next, compare funds that do it at low cost. A U.S. total-market fund still leaves out foreign stocks and bonds.'],
+ ['Lowest price per share','<b>A $20 share can be just as expensive.</b> The fund can split its shares without changing its value. Compare the portfolio and ongoing fees.']
+]);
+card('','At the brokerage','Turn 3,000 results into <em>three.</em>',p('Try these settings in a fund screener for the broad U.S. job. Tap each step.')+folds(
+ ['1   Narrow the field','Choose U.S. domestic stocks and index management. Search for “total market” or “broad market.” A “large blend” category can contain both total-market and large-company funds. Read the full index name.'],
+ ['2   Clear out the distractions','For this job, exclude sector, inverse, leveraged and single-stock products. Try no sales load and an expense ratio of 0.10% or less. This is a starting point for broad U.S. indexes.'],
+ ['3   Compare finalists','Keep two or three tickers. Check ETFs and mutual funds separately if needed. Confirm the share class, minimum, automated purchases and transaction fees at your broker.']
+)+small('The result count depends on your broker. You’ll try this with three real funds shortly.'));
+card('green','Fact sheet detective','The three tabs that matter.',p('Look up the exact ticker on the fund company’s website. Open the fact sheet and summary prospectus.')+folds(
+ ['Strategy and risks','Find the objective and benchmark, the index used as a yardstick. Check countries, company sizes, industries and principal risks. State one thing that could hurt this fund.'],
+ ['Portfolio','Check the largest sector and the share held in the ten biggest positions. A market-cap-weighted index gives bigger companies more influence. Turnover tells you how much of the portfolio gets replaced.'],
+ ['Fees and performance','Look for gross and net expenses. A temporary waiver can expire. Compare total returns including reinvested payouts, on identical dates, with an appropriate index. Look at downturns too.']
+)+note('If you can’t describe what you’d own in one sentence, leave it on the research list.'));
+card('cream','Look inside','You bought the same company <em>twice.</em>',p('Half of a $300,000 portfolio is in each fund. Both hold the same stock.')+'<div class="panel">'+bar('Fund A · stock weight','6%',30)+bar('Fund B · stock weight','14%',70)+'</div><h3>How much do you own in that stock?</h3>',[
+ ['$60,000','<b>Weight each position first.</b> 6% of $150,000 plus 14% of $150,000 equals $30,000, or 10% of your whole portfolio.'],
+ ['$30,000','<b>Exactly.</b> $9,000 plus $21,000 gives $30,000. Include other accounts and any shares you own directly.'],
+ ['$21,000','<b>That covers Fund B.</b> Add $9,000 through Fund A for a total of $30,000.']
+]);
+card('','Try it  /  Fee calculator','The bill you <em>never see.</em>',p('The expense ratio comes out of fund assets. What would this fund cost compared with one charging 0.03%?')+lab([['pot','Balance',10000,500000,5000,300000],['fee','Annual expense ratio',0.03,1.5,.01,.75]])+small('Constant balance, one year. Fund returns generally already reflect expenses. Don’t subtract them twice.'));
+runLab(['pot','fee'],(v,f)=>'<div class="label">Extra annual cost</div>'+big(usd(v*(f-.03)/100))+bar('Selected fee',usd(v*f/100),100)+bar('0.03% fee',usd(v*.0003),3/f));
+card('peach','Receipt check','Your first $15,000 is gone before lunch.',p('A salesperson offers a mutual fund with a 5% front-end sales charge, also called a load.')+table('Order|Amount','You send|$300,000','Sales charge|−$15,000','Actually invested|$285,000')+folds(['What should I ask?','“Is the same portfolio available as a cheaper share class? What services am I paying for? Are there sales discounts or charges when I leave?” Check separate advisory and account fees too.']));
+
+chapterStart('The three-fund challenge',6);
+const schwab='https://www.schwabassetmanagement.com/products/';
+const fund=t=>'<a href="'+schwab+t.toLowerCase()+'" target="_blank" rel="noopener">'+t+'</a>';
+card('green','The challenge  /  Pick first','Three funds. <em>One opening.</em>',p('You want broad U.S. stocks and automatic monthly purchases. In this scenario your broker automates only mutual funds and charges no transaction fees.')+table('Ticker|Focus|Type|Cost/yr','SCHB|Broad U.S.|ETF|0.03%','SWTSX|Total U.S.|Mutual|0.03%','SCHG|Large growth|ETF|0.04%')+'<h3>Which one fits both requirements?</h3>',[
+ ['SCHB','<b>Right market, wrong setup.</b> SCHB covers broad U.S. stocks, but this broker won’t automate ETF buys. SWTSX meets both requirements.'],
+ ['SWTSX','<b>That’s the fit.</b> Broad exposure and the only mutual fund here. If the broker automated ETF purchases, SCHB could also fit.'],
+ ['SCHG','<b>Two mismatches.</b> It concentrates on large growth stocks and this broker won’t automate ETFs. SWTSX meets both requirements.']
+]);
+card('','The reveal  /  Same end date','Now meet the <em>ten-year winner.</em>',p('Switch the time frame. Watch who takes the lead.')+'<div class="pills" id="windows">'+[1,5,10].map(y=>'<button>'+y+' year'+(y===1?'':'s')+'</button>').join('')+'</div><div id="race" class="panel" aria-live="polite"></div>'+p('A high return can make the wrong fund look perfect. Would you still hire it for the original job?')+small('Schwab · Annualized NAV total returns through Sept. 30, 2026. Past results do not predict future returns.'));
+function race(k){
+ const r=[['SCHB',15.25,12.62,14.71],['SWTSX',15.22,12.56,14.65],['SCHG',13.01,14.71,18.68]].sort((a,b)=>b[k]-a[k]);
+ $('race').innerHTML=r.map((v,i)=>bar(v[0],v[k].toFixed(2)+'%',v[k]*5,i?'#839e99':'var(--mint)')).join('');
+ [...$('windows').children].forEach((b,i)=>{b.classList.toggle('on',i===k-1);b.setAttribute('aria-pressed',String(i===k-1));b.onclick=()=>race(i+1)})
+}
+race(3);
+card('cream','Look under the hood','What did the winner leave out?',p('On December 21, 2026, Schwab reported these holding counts.')+'<div class="panel">'+bar('SCHB · broad','2,355',100)+bar('SCHG · growth','191',191/2355*100)+'</div>'+p('SCHG concentrates on large growth companies. Adding it to a broad fund can double up on names you already own.')+p('SCHB and SWTSX track slightly different broad U.S. indexes. Owning both adds little new exposure.')+small('Open the issuer pages to compare the top holdings.')+'<div class="duo" style="margin-top:14px">'+['SCHB','SWTSX','SCHG'].map(fund).join('')+'</div>');
+card('peach','Benchmark check','The fund made 12%. <em>Did it win?</em>',table('Same year|Total return','Broad U.S. stocks|10%','Active growth fund|12%','Growth index|14%')+p('Which comparison best tests the manager’s stock picking?'),[
+ ['It beat the broad market by 2 points.','<b>True, but growth did even better.</b> The matching growth index gained 14%. The active fund trailed its style by two percentage points.'],
+ ['It lagged the growth index by 2 points.','<b>Exactly.</b> The manager benefited from a strong year for growth. A matching index helps separate style from skill. A single year still tells you little.']
+]);
+card('green','A fair comparison','The race an index fund should nearly tie.',p('Over the five years ending September 30, 2026, SWTSX earned 12.56% a year versus 12.58% for its index.')+big('−0.02 pts')+p('That tiny annual gap is the tracking difference. Look for a small, consistent gap. Investigate big unexplained ones.')+folds(['My comparison rules','Use identical end dates. Include reinvested payouts. Annualized return is the compound rate that connects start to finish. Check the largest peak-to-trough loss and recovery time too. A calendar-year return can hide a rough summer.'])+small('Source · Schwab SWTSX performance table.'));
+chapterStart('Can you beat the market?',6);
+card('','The hot hand  /  2021–2025','Guess how many stayed on top.',p('Start with the top quarter of active U.S. large-cap funds in 2021. What share stayed in the top quarter every single year through 2025?'),[
+ ['About half','<b>Zero.</b> None cleared that high bar. This measures repeated annual rankings, not how many beat the index over the full period.'],
+ ['About one in ten','<b>Even fewer. Zero.</b> A fund could still beat its index over five years without finishing in the top quarter every year.'],
+ ['None','<b>Correct.</b> It’s a demanding consistency test. Some funds could still outperform over the full period.']
+]);
+$('c'+(cards.length-1)).querySelector('article').insertAdjacentHTML('beforeend',small('Source · S&P DJI U.S. Persistence Scorecard, year-end 2025.'));
+card('cream','Manager interview','Great résumé. Who did the work?',p('A fund advertises ten impressive years. Its current manager took over three years ago. Ask four questions before paying more.')+folds(
+ ['Who was in charge?','Match the track record to the current manager’s tenure. Check for strategy changes and who takes over if the manager leaves.'],
+ ['Can they repeat it?','Read how they choose and sell stocks. Check several five-year stretches ending a year apart against a matching index. These windows overlap, so wins aren’t independent.'],
+ ['Who disappeared?','Poor performers sometimes merge or close. A ranking of surviving funds can make the original choices look better. That’s survivorship bias.'],
+ ['How high is the hurdle?','At 0.75% versus 0.03%, an active fund needs roughly 0.72 percentage points of extra gross return per year just to cover the fee difference, before personal taxes.']
+));
+card('','Try it  /  An active bet','How much would <em>winning</em> change?',p('Imagine a broad fund earns 8%. Replace part of it with an active fund. What happens if the active fund beats or trails it by five percentage points?')+lab([['weight','Active share',0,100,5,10]])+small('One-year illustration on $300,000. Both funds can lose money. Real differences may be much larger.'));
+runLab(['weight'],w=>table('Outcome|Return|vs. all broad','Active earns 13%|'+(8+w*.05).toFixed(2)+'%|+'+usd(w*150),'Active earns 3%|'+(8-w*.05).toFixed(2)+'%|−'+usd(w*150))+p('The other '+(100-w)+'% stays in the broad fund.'));
+card('peach','The quiet trade-off','Your neighbor made 20%. You made 12%.',p('You held 60% in stocks and 40% in bonds. Your neighbor held only stocks. The stock index rose 20% and the bond index was flat.')+p('How did you do against a benchmark that matched your plan?'),[
+ ['I missed by 8 points.','<b>Compared to all stocks, yes.</b> But a 60/40 benchmark returned 0.6 × 20% + 0.4 × 0% = 12%. Your portfolio matched it.'],
+ ['I matched my benchmark.','<b>Right.</b> A 60/40 benchmark made 12%. Track the stock market separately if you like, and judge the full plan against a comparable mix.']
+]);
+chapterStart('Make a plan you can keep',6);
+card('cream','Before you switch','You never saw the cash. You still got a tax bill.',p('A fund paid a capital gains distribution and automatically reinvested it. In a U.S. taxable account, that distribution may still be taxable.')+folds(
+ ['Before buying','Check upcoming distributions and turnover. ETFs often distribute fewer capital gains, but either format can generate taxable income.'],
+ ['Before selling','Review cost basis, including reinvested amounts. Selling appreciated shares may realize gains. Check taxes before changing funds to save a small fee.'],
+ ['Inside an IRA','Trades within an IRA generally have no immediate federal tax impact. Withdrawal rules vary by account type.']
+));
+card('green','Order preview','One typo. <em>$1.25 million.</em>',p('You intend to invest $25,000 at $50 a share. Your broker’s order form is set to shares. What do you enter?'),[
+ ['25,000','<b>That requests $1,250,000.</b> At $50 per share, the correct quantity is 500. Check the estimated total before submitting.'],
+ ['500','<b>Yes.</b> Check the ticker, share class, available cash, order type, estimated total, fees and reinvestment settings. Verify status before placing a duplicate.']
+]);
+card('','Bear market  /  Second act','Would you buy more after a crash?',p('A sample 60/40 portfolio started at $300,000. Stocks just fell 30%. Bonds stayed flat.')+table('Holding|Before|Now','Stocks|$180,000|$126,000','Bonds|$120,000|$120,000','Total|$300,000|$246,000')+folds(['Show the rebalance','Stocks now make up 51.2%. Getting back to 60% means $147,600 in stocks. That’s a $21,600 move from bonds into stocks, before fees and taxes.'],['When would I do that?','One sample policy is to review annually and rebalance when the stock weight drifts five percentage points from target. Consider new contributions first. Revisit the target if your needs change.'])+small('The mix and policy are examples. This is not a trade recommendation.'));
+const checks=['I can name the fund’s job and benchmark.','I checked its top holdings and overlap.','I know its main risks and possible dollar losses.','I compared fees, spreads, loads and taxes.','I compared returns and declines on equal dates.','I checked the manager or index tracking gap.','I can explain why I passed on the alternative.'];
+card('cream','Keep this card  /  Fund checklist','Would you buy it <em>again?</em>',p('Think of a fund you’re considering. Check each statement you can back up.')+checks.map((q,i)=>'<label class="check"><input type="checkbox" data-check="'+i+'" '+(state.checks.includes(i)?'checked':'')+'>'+q+'</label>').join('')+'<small id="score"></small><button class="action" id="clearchecks">Clear checklist</button>');
+function score(){$('score').textContent=state.checks.length+' of 7 reviewed. '+(state.checks.length===7?'This is a research checklist, not a buy signal.':'Unchecked lines are your next research questions.')}
+function checkChange(){state.checks=[...document.querySelectorAll('[data-check]:checked')].map(e=>+e.dataset.check);score();persist()}
+document.querySelectorAll('[data-check]').forEach(e=>e.onchange=checkChange);$('clearchecks').onclick=()=>{document.querySelectorAll('[data-check]').forEach(e=>e.checked=false);checkChange()};score();
+const plan='My first withdrawal is ___ on ___. I’ll protect it using ___.\nMy targets are ___% U.S. stocks, ___% foreign stocks, ___% bonds and ___% cash (100% total).\nIn my stress test I lose $___. My response is ___.\nI chose ___ because ___. It costs $___ per year. My benchmark is ___. My limit for concentrated bets is ___%.\nI’ll review on ___ and rebalance when ___.';
+card('green','Final card  /  Your plan','Write it down while the market is quiet.',p('Copy the template into Notes. Fill it out before the next nervous morning over coffee.')+'<div class="panel" style="white-space:pre-line;font-size:1rem">'+plan+'</div><button class="action" id="copyplan">Copy plan template</button><div class="duo"><button id="sources"><u>Sources</u></button><button id="send"><u>Share course</u></button></div>'+small(intro+' If a loss would disrupt essential spending, consider a fiduciary adviser who can review your entire situation.'));
+
+const icon=(d,fill='none')=>'<svg viewBox="0 0 24 24" width="23" height="23" fill="'+fill+'" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="'+d+'"/></svg>';
+$('share').innerHTML=icon('M5 10H3v11h18V10h-2M12 15V2m-5 5 5-5 5 5');
+$('close').innerHTML=icon('M5 5l14 14M5 19 19 5');
+$('back').innerHTML=icon('M5 15l7-7 7 7');
+$('menu').insertAdjacentHTML('afterbegin',icon('M3 6h18M3 12h18M3 18h18'));
+function display(){
+ const marked=state.marks.includes(current);
+ $('save').innerHTML=icon('M5 3h14v18l-7-5-7 5z',marked?'#acfacb':'none');
+ $('save').setAttribute('aria-label',marked?'Remove bookmark':'Save this card');
+ $('save').setAttribute('aria-pressed',String(marked));
+ $('bar').style.width=(current+1)/cards.length*100+'%';
+ $('count').textContent=(current+1)+' / '+cards.length;
+ $('next').textContent=current===cards.length-1?'Review':'Next';
+ $('back').disabled=!current;
+}
+let timer;
+function say(t){$('toast').textContent=t;$('toast').hidden=false;clearTimeout(timer);timer=setTimeout(()=>$('toast').hidden=true,2200)}
+$('save').onclick=()=>{let m=state.marks,idx=m.indexOf(current);if(idx<0)m.push(current);else m.splice(idx,1);let saved=persist();display();say(idx<0?(saved?'Saved in Lessons':'Saved for this session'):'Bookmark removed')};
+function go(i,instant=false){
+ if(i<0||i>=cards.length)return;
+ if($('modal').open)$('modal').close();
+ current=i;state.pos=i;display();persist();
+ feed.scrollTo({top:$('c'+i).offsetTop,behavior:instant||reduce?'instant':'smooth'})
+}
+let scheduled=false;
+feed.addEventListener('scroll',()=>{if(scheduled)return;scheduled=true;requestAnimationFrame(()=>{scheduled=false;let y=feed.scrollTop+feed.clientHeight*.49;let n=cards.findLastIndex((_,i)=>$('c'+i).offsetTop<=y);if(n>=0&&current!==n){current=n;state.pos=n;display();persist()}})});
+function openDialog(title,body){
+ $('mt').textContent=title;$('body').innerHTML=body;if(!$('modal').open)$('modal').showModal();$('modal').scrollTop=0;
+ $('body').querySelectorAll('[data-jump]').forEach(b=>b.onclick=()=>go(+b.dataset.jump,true))
+}
+$('close').onclick=()=>$('modal').close();
+$('modal').onclick=e=>{if(e.target===$('modal')&&e.clientX<$('modal').getBoundingClientRect().left)$('modal').close()};
+function list(){
+ const row=(n,t)=>'<button class="row" data-jump="'+n+'">'+t+'</button>';
+ openDialog('Fund Scroll',p('A 35-minute course on mutual funds and ETFs. Scroll, tap an answer, or jump to a lesson.')+'<div class="stack">'+chapters.map(c=>row(c.start,'<span class="duo">'+c.title+'<b>'+c.time+'m</b></span>')).join('')+row(cards.length-2,'Fund checklist')+row(cards.length-1,'Investment plan template')+'</div><br><h3>Saved cards</h3>'+(state.marks.length?'<div class="stack">'+state.marks.map(i=>row(i,cards[i].title)).join('')+'</div>':small('Tap the bookmark icon on a card to save it here.'))+'<div class="duo"><button id="refs"><u>Sources</u></button><button id="reset"><u>Reset progress</u></button></div>'+small('Answers, bookmarks and progress stay in this browser when storage is available. Shared links include none of them.'));
+ $('refs').onclick=sources;$('reset').onclick=()=>{if(confirm('Clear your answers, bookmarks, checklist and reading position here?')){try{localStorage.removeItem('fundscroll-v1')}catch{}location.replace(location.pathname+'?restart=1#card-1');location.reload()}}
+}
+$('menu').onclick=list;$('next').onclick=()=>current===cards.length-1?list():go(current+1);$('back').onclick=()=>go(current-1);$('home').onclick=()=>go(0,true);
+$('legal').onclick=()=>openDialog('Disclaimer',p('<strong>'+intro+'</strong>')+p('Fund Scroll provides general U.S. financial education. It does not consider your circumstances or recommend buying, selling or holding any security. The funds, allocations and trades illustrate concepts.')+p('All investments involve risk, including loss of principal. Hypothetical scenarios do not limit potential losses. Past performance does not guarantee future results.')+p('Check current prospectuses and discuss personal decisions with a qualified financial or tax professional.')+small('December 2026 edition'));
+const sec='https://www.investor.gov/introduction-investing/',bulletin=sec+'general-resources/news-alerts/alerts-bulletins/investor-bulletins/';
+function sources(){
+const refs=[['SEC · Asset allocation',sec+'getting-started/asset-allocation'],['SEC · Mutual funds and ETFs',bulletin+'characteristics-mutual-funds-exchange-traded-funds'],['SEC · Fees and expenses',bulletin+'mutual-fund-and-etf-fees-and-expenses-investor-bulletin'],['SEC · Bond risks',sec+'investing-basics/glossary/bond-funds-and-income-funds'],['SEC · Order types',sec+'investing-basics/how-stock-markets-work/types-orders'],['FDIC · Deposit coverage','https://www.fdic.gov/sites/default/files/2024-05/deposit-insurance-at-a-glance-english.pdf'],['TreasuryDirect · Bills','https://www.treasurydirect.gov/marketable-securities/treasury-bills/'],['IRS · Mutual funds and tax','https://www.irs.gov/faqs/capital-gains-losses-and-sale-of-home/mutual-funds-costs-distributions-etc/mutual-funds-costs-distributions-etc'],['S&P DJI · U.S. Persistence Scorecard, year-end 2025','https://www.spglobal.com/spdji/en/spiva/article/us-persistence-scorecard/'],...['SCHB','SWTSX','SCHG'].map(k=>['Schwab · '+k,schwab+k.toLowerCase()])];
+openDialog('Sources',p('The comparison uses Schwab’s quarter-end NAV results through September 30, 2026. Fees were checked in December 2026. Issuer pages update over time.')+'<div class="stack">'+refs.map(([t,u])=>'<a class="row" target="_blank" rel="noopener" href="'+u+'">'+t+'</a>').join('')+'</div>')
+}
+$('sources').onclick=sources;
+const base=location.origin+location.pathname;
+async function copy(t){try{await navigator.clipboard.writeText(t);if($('modal').open)$('modal').close();say('Copied')}catch{openDialog('Copy manually',p('Select the text below, then choose Copy.')+'<textarea readonly style="width:100%;height:190px;margin-top:12px;font-size:16px"></textarea>');let a=$('body').querySelector('textarea');a.value=t;a.select()}}
+$('copyplan').onclick=()=>copy(plan);
+function sharing(){
+ openDialog('Share Fund Scroll',p('Anyone with the link can open it. Your answers, bookmarks and settings stay private.')+'<div class="pills"><button id="all">Full course</button><button id="one">This card</button></div><input id="url" aria-label="Share link" readonly><button class="action" id="copy">Copy link</button>'+(navigator.share?'<button class="action" id="native">Share via…</button>':''));
+ function set(one){$('url').value=base+'#card-'+(one?current+1:1);$('all').classList.toggle('on',!one);$('one').classList.toggle('on',one)}
+ set(false);$('all').onclick=()=>set(false);$('one').onclick=()=>set(true);$('url').onclick=()=>$('url').select();$('copy').onclick=()=>copy($('url').value);
+ if($('native'))$('native').onclick=async()=>{try{await navigator.share({title:'Fund Scroll',url:$('url').value})}catch(e){if(e.name!=='AbortError')$('url').select()}};
+}
+$('send').onclick=$('share').onclick=sharing;
+document.addEventListener('keydown',e=>{if($('modal').open||e.target.matches('input,textarea,select'))return;if(['ArrowDown','ArrowUp'].includes(e.key)){e.preventDefault();go(current+(e.key==='ArrowDown'?1:-1))}});
+function start(){const n=Number(location.hash.slice(6))-1;history.replaceState(null,'',location.pathname);go(cards[n]?n:(state.pos||0),true)}
+history.scrollRestoration='manual';window.addEventListener('hashchange',start);start();
+document.addEventListener('toggle',e=>{if(e.target.tagName==='DETAILS'&&e.target.open)reveal(e.target)},true);
+
+
+</script></body></html>
