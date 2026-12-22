@@ -85,7 +85,7 @@ const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 function reveal(el){requestAnimationFrame(()=>{const gap=el.getBoundingClientRect().bottom-feed.getBoundingClientRect().bottom;if(gap>0)feed.scrollBy({top:gap+22,behavior:reduce?'instant':'smooth'})})}
 function range(id,label,min,max,step,value){return '<label for="'+id+'"><span class="duo">'+label+'<b id="'+id+'Val"></b></span><input type="range" min="'+min+'" max="'+max+'" step="'+step+'" value="'+value+'" id="'+id+'"></label>'}
 function lab(ranges,fn){const id='lab'+cards.length;return '<div class="panel">'+ranges.map(r=>range(...r)).join('')+'<div aria-live="polite" id="'+id+'"></div></div>'}
-function runLab(ids,fn){const target=$('lab'+(cards.length-1));function update(){const vals=ids.map(id=>{let n=+$(id).value;$(id+'Val').textContent=id==='fee'?n.toFixed(2)+'%':id==='capital'||id==='pot'?usd(n):n+'%';return n});target.innerHTML=fn(...vals)}ids.forEach(id=>$(id).oninput=update);update()}
+function runLab(ids,fn){const target=$('lab'+(cards.length-1));function update(){const vals=ids.map(id=>{let n=+$(id).value;$(id+'Val').textContent=id==='fee'?n.toFixed(2)+'%':id==='capital'||id==='pot'||id==='bonusCash'?usd(n):n+'%';return n});target.innerHTML=fn(...vals)}ids.forEach(id=>$(id).oninput=update);update()}
 function bar(label,value,width,fill='var(--accent)'){return '<div class="duo"><span>'+label+'</span><b>'+value+'</b></div><div class="track"><i style="background:'+fill+';width:'+width+'%"></i></div>'}
 const chart='<svg class="graph" viewBox="0 0 340 152" role="img" aria-label="Hypothetical account falls from 300,000 dollars to 210,000 dollars."><defs><linearGradient id="wash" x2="0" y2="1"><stop stop-color="#ff8969" stop-opacity=".34"/><stop offset="1" stop-color="#ff8969" stop-opacity="0"/></linearGradient><pattern id="grid" width="16" height="16" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r=".9" fill="#ffffff38"/></pattern><path id="path" d="M6 38L21 33 32 43 51 37 59 47 81 40 94 53 102 47 118 69 133 62 144 77 153 73 169 92 188 78 207 102 220 95 243 114 255 107 267 128 289 119 307 132 332 121"/></defs><rect width="340" height="150" fill="url(#grid)"/><path d="M6 38L21 33 32 43 51 37 59 47 81 40 94 53 102 47 118 69 133 62 144 77 153 73 169 92 188 78 207 102 220 95 243 114 255 107 267 128 289 119 307 132 332 121V152H6Z" fill="url(#wash)"/><use href="#path" stroke="#ff8969" fill="none" stroke-width="3.4" stroke-linejoin="round" class="drop"/><g fill="#ff8969"><circle cx="6" cy="38" r="5"/><circle cx="332" cy="121" r="6"/></g><g font-family="Arial,sans-serif" font-weight="bold"><text x="2" y="21" fill="#fbf8ee" font-size="16">$300,000</text><text x="337" y="103" text-anchor="end" fill="#ffae91" font-size="18">$210,000</text><g transform="translate(245,14) rotate(-9)"><rect width="85" height="43" rx="9" fill="#ff8969"/><text x="42" y="30" font-size="25" text-anchor="middle" fill="#102220">−30%</text></g></g></svg>';
 chapterStart('Surviving the drop',5);
@@ -94,7 +94,7 @@ card('','Market drill  /  Imagine this','You’re down <em>$90,000.</em>',p('You
  ['About a 43% gain','<b>You got it.</b> Divide the $90,000 gap by what’s left, $210,000. You need 42.9% to get even.'],
  ['A 60% gain','<b>That would put you ahead.</b> A 60% bounce gets you to $336,000. A 42.9% gain gets you back to even.']
 ]);
-$('c0').querySelector('article').insertAdjacentHTML('beforeend',small(intro)+'<div style="font-size:.89rem;margin-top:10px;color:var(--mint)">Scroll for the next card · 35 minutes</div>');
+$('c0').querySelector('article').insertAdjacentHTML('beforeend',small(intro)+'<div style="font-size:.89rem;margin-top:10px;color:var(--mint)">Scroll to learn · 35 min + 8 min bonus</div>');
 card('cream','Two investors, same loss','One has a problem <em>on Friday.</em>',p('Sam and Alex both own that fund. Sam has a decade before any planned withdrawals. Alex owes $60,000 at a house closing on Friday. All the cash is in the fund.')+p('Who has less room to wait?'),[
  ['Alex, the homebuyer','<b>Yes.</b> At $70 a share, Alex must sell about 857.14 shares to raise $60,000. At $100, it took only 600. Those extra shares miss any recovery.'],
  ['Sam, the long-term investor','<b>Look at the deadline.</b> Sam has time, though recovery is never guaranteed. Alex must sell at today’s price or find cash elsewhere.']
@@ -209,7 +209,70 @@ function score(){$('score').textContent=state.checks.length+' of 7 reviewed. '+(
 function checkChange(){state.checks=[...document.querySelectorAll('[data-check]:checked')].map(e=>+e.dataset.check);score();persist()}
 document.querySelectorAll('[data-check]').forEach(e=>e.onchange=checkChange);$('clearchecks').onclick=()=>{document.querySelectorAll('[data-check]').forEach(e=>e.checked=false);checkChange()};score();
 const plan='My first withdrawal is ___ on ___. I’ll protect it using ___.\nMy targets are ___% U.S. stocks, ___% foreign stocks, ___% bonds and ___% cash (100% total).\nIn my stress test I lose $___. My response is ___.\nI chose ___ because ___. It costs $___ per year. My benchmark is ___. My limit for concentrated bets is ___%.\nI’ll review on ___ and rebalance when ___.';
-card('green','Final card  /  Your plan','Write it down while the market is quiet.',p('Copy the template into Notes. Fill it out before the next nervous morning over coffee.')+'<div class="panel" style="white-space:pre-line;font-size:1rem">'+plan+'</div><button class="action" id="copyplan">Copy plan template</button><div class="duo"><button id="sources"><u>Sources</u></button><button id="send"><u>Share course</u></button></div>'+small(intro+' If a loss would disrupt essential spending, consider a fiduciary adviser who can review your entire situation.'));
+card('green','Core course  /  Your plan','Write it down while the market is quiet.',p('Copy the template into Notes. Fill it out before the next nervous morning over coffee.')+'<div class="panel" style="white-space:pre-line;font-size:1rem">'+plan+'</div><button class="action" id="copyplan">Copy plan template</button><div class="duo"><button id="sources"><u>Sources</u></button><button id="send"><u>Share course</u></button></div>'+small(intro+' If a loss would disrupt essential spending, consider a fiduciary adviser who can review your entire situation.'));
+
+const planCard=cards.length-1,checkCard=planCard-1,bonusStart=cards.length;
+const bonusRefs=[
+ ['Dave Ramsey · Four kinds of stock funds','https://www.ramseysolutions.com/retirement/how-to-invest-in-mutual-funds'],
+ ['Jack Bogle · PBS Frontline interview','https://www.pbs.org/wgbh/frontline/wgbh/pages/frontline/retirement/interviews/bogle.html'],
+ ['Clark Howard · Target date funds','https://clark.com/personal-finance-credit/investing-retirement/target-date-funds/'],
+ ['Suze Orman · Handling market swings','https://www.suzeorman.com/blog/a-smart-way-to-handle-stock-market-swings/'],
+ ['Warren Buffett · 2013 Berkshire letter, p. 20','https://berkshirehathaway.com/2013ar/2013ar.pdf#page=22']
+];
+const citation=i=>small('<a href="'+bonusRefs[i][1]+'" rel="noopener" target="_blank">'+bonusRefs[i][0]+'</a>');
+const toCard=(i,label)=>'<button class="action" data-go="'+i+'">'+label+'</button>';
+$('c'+planCard).querySelector('article').insertAdjacentHTML('beforeend',toCard(bonusStart,'Bonus · Five investing approaches'));
+chapterStart('Bonus · Five investing approaches',8);
+card('','Bonus  /  Dave Ramsey','Four funds. <em>How much in each?</em>',
+ p('Dave Ramsey favors actively managed stock mutual funds. He divides retirement contributions equally across four categories. Try the same split on a sample balance.')+
+ lab([['bonusCash','Sample balance',10000,500000,5000,300000]])+
+ folds(['Where does his 15% rule fit?','After paying off debt other than the mortgage and saving three to six months of expenses, Ramsey suggests investing 15% of gross income for retirement. That percentage applies to income. The 25% weights divide the money you invest.'])+citation(0));
+runLab(['bonusCash'],v=>table('Ramsey category|Share|Amount',...['Growth and income','Growth','Aggressive growth','International'].map(name=>name+'|25%|'+usd(v/4))));
+card('peach','Bonus  /  Dave Ramsey','Four funds. <em>One big risk.</em>',
+ p('You put $75,000 in each category. Your friend says, “Great, only a quarter of my money is in aggressive growth.”')+p('In a broad stock sell-off, how much could be exposed?'),[
+ ['$75,000 · just aggressive growth','<b>All four are stock funds.</b> Growth and income can sound like a bond fund. In this approach it generally means shares of large companies.'],
+ ['$225,000 · the U.S. funds','<b>International stocks can fall too.</b> Owning companies overseas spreads risk across countries. A global sell-off can hit all four categories.'],
+ ['$300,000 · all four funds','<b>Exactly.</b> A uniform 30% drop would leave $210,000. Different fund labels can diversify stock holdings while leaving you fully exposed to equity risk.']
+]);
+$('c'+(cards.length-1)).querySelector('article').insertAdjacentHTML('beforeend',folds(['How would I screen the managers?','Ramsey looks for at least ten years of market-beating results. Check whether the current manager earned that record, compare against the right style index after fees and look for overlap. Past winners can fall behind.'])+citation(0));
+card('cream','Bonus  /  Jack Bogle','What if you quit trying to pick the winner?',
+ p('Vanguard founder Jack Bogle favored owning a broad slice of the market at very low cost. He described using a U.S. stock index fund alongside a broad bond index fund or intermediate government bonds.')+
+ p('Two funds track the same index equally well before fees. On $300,000, what does the pricier one have to justify each year?')+
+ table('Annual fee|Approx. yearly cost','0.04%|$120','0.84%|$2,520')+
+ folds(['Reveal the difference','$2,400 a year at a constant balance. Look for a service worth paying for. Owning a low-cost stock index still leaves you exposed to a market decline.'])+citation(1));
+card('green','Bonus  /  Clark Howard','A retirement fund with a calendar built in.',
+ p('Clark Howard likes low-cost target-date funds for retirement accounts. Pick a year near retirement and the fund handles rebalancing. Its mix generally shifts toward bonds as the date approaches.')+
+ p('Two hypothetical funds both say “2045.” Which has more stock risk today?')+
+ '<div class="panel">'+bar('Fund A · stocks','85%',85)+bar('Fund B · stocks','65%',65)+'</div>'+
+ folds(['Check your answer','Fund A has more money in stocks. On $300,000, the difference is $60,000. Compare the current mix, the fee and the glide path, which shows how the mix changes over time.'],['What if this is a taxable account?','Howard cautions against target-date funds in taxable accounts. Rebalancing inside the fund can cause taxable distributions. Check the tax consequences before switching.'])+citation(2));
+card('','Bonus  /  Suze Orman','A roof beats a <em>hot fund.</em>',
+ p('Suze Orman suggests keeping money you’ll need over the next five to seven years out of stocks. She favors diversified stock index funds and ETFs for long-term growth.')+
+ p('You have $300,000 and need $40,000 for a roof in three years. Assume no other planned bills. What’s left to evaluate for long-term investing?'),[
+ ['$260,000','<b>Right.</b> Reserve the $40,000 first. You still have to decide how much of the remaining $260,000 can handle a stock loss.'],
+ ['$300,000 if the ETF is diversified','<b>The contractor will still want cash.</b> Broad ETFs can be down when the bill arrives. Reserving $40,000 leaves $260,000 to evaluate.']
+]);
+$('c'+(cards.length-1)).querySelector('article').insertAdjacentHTML('beforeend',citation(3));
+card('cream','Bonus  /  Warren Buffett','The stock picker who chose an index.',
+ p('In his 2013 shareholder letter, Warren Buffett described instructions for the trustee managing a bequest for his wife. Here’s how those instructions would divide a hypothetical $300,000.')+
+ '<div class="panel">'+bar('Low-cost S&P 500 fund','90%',90)+bar('Short-term government bonds','10%',10)+'</div>'+
+ table('Holding|Amount','U.S. large-company stocks|$270,000','Short-term government bonds|$30,000')+
+ note('This example was for one trust. A household that relies on frequent withdrawals may face very different risks.')+citation(4));
+card('peach','Bonus  /  Try it','Same crash. <em>Different losses.</em>',
+ p('Suppose stocks fall together and bonds stay flat. Move the slider to see the dollar losses on $300,000.')+
+ lab([['shock','Stock decline',5,60,5,30]])+
+ small('Simplified illustrations. The 60/40 mix is an example for comparison. Bonds can also fall, and stock funds can perform differently.')+
+ folds(['Why no performance ranking?','Orman focuses on spending dates. Howard’s target-date mix depends on the fund and year. Bogle’s approach leaves room to choose a stock weight. Making up a fixed allocation for each would give a misleading comparison.']));
+runLab(['shock'],n=>[[100,'Four stock funds'],[90,'90/10 trust mix'],[60,'60/40 example']].map(([w,l])=>bar(l,'−'+usd(300000*n/100*w/100),w*n/60)).join(''));
+card('green','Bonus  /  Takeaway','Which decision are you trying to make?',
+ p('Tap the question you would ask first. Each person is solving a different part of the investing problem.')+
+ folds(['Can I find a manager who beats the market?','Ramsey would look at long-term active fund records. Compare each with a low-cost index for the same style before paying a premium.'],
+ ['Could I keep this simple?','Bogle’s approach cuts manager selection and costs. Howard’s target-date approach also lets the fund handle your changing mix.'],
+ ['When will I spend the money?','Orman starts with the date you need cash. Test how many years of spending a reserve would cover before borrowing a mix like Buffett’s 90/10.'])+
+ note('Finish this sentence in your plan. “The approach I’d borrow is ___ because ___. The risk I’d still face is ___.”')+
+ toCard(planCard,'Revisit my plan')+'<div class="duo"><button id="bonusSources"><u>Sources</u></button><button id="bonusShare"><u>Share this course</u></button></div>'+small(intro));
+document.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>go(+b.dataset.go,true));
+$('bonusSources').onclick=sources;
+$('bonusShare').onclick=sharing;
 
 const icon=(d,fill='none')=>'<svg viewBox="0 0 24 24" width="23" height="23" fill="'+fill+'" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="'+d+'"/></svg>';
 $('share').innerHTML=icon('M5 10H3v11h18V10h-2M12 15V2m-5 5 5-5 5 5');
@@ -223,7 +286,7 @@ function display(){
  $('save').setAttribute('aria-pressed',String(marked));
  $('bar').style.width=(current+1)/cards.length*100+'%';
  $('count').textContent=(current+1)+' / '+cards.length;
- $('next').textContent=current===cards.length-1?'Review':'Next';
+ $('next').textContent=current===cards.length-1?'Review':current===planCard?'Bonus':'Next';
  $('back').disabled=!current;
 }
 let timer;
@@ -245,14 +308,14 @@ $('close').onclick=()=>$('modal').close();
 $('modal').onclick=e=>{if(e.target===$('modal')&&e.clientX<$('modal').getBoundingClientRect().left)$('modal').close()};
 function list(){
  const row=(n,t)=>'<button class="row" data-jump="'+n+'">'+t+'</button>';
- openDialog('Fund Scroll',p('A 35-minute course on mutual funds and ETFs. Scroll, tap an answer, or jump to a lesson.')+'<div class="stack">'+chapters.map(c=>row(c.start,'<span class="duo">'+c.title+'<b>'+c.time+'m</b></span>')).join('')+row(cards.length-2,'Fund checklist')+row(cards.length-1,'Investment plan template')+'</div><br><h3>Saved cards</h3>'+(state.marks.length?'<div class="stack">'+state.marks.map(i=>row(i,cards[i].title)).join('')+'</div>':small('Tap the bookmark icon on a card to save it here.'))+'<div class="duo"><button id="refs"><u>Sources</u></button><button id="reset"><u>Reset progress</u></button></div>'+small('Answers, bookmarks and progress stay in this browser when storage is available. Shared links include none of them.'));
+ openDialog('Fund Scroll',p('35 minutes of lessons plus an 8-minute bonus. Scroll, tap an answer, or jump to a lesson.')+'<div class="stack">'+chapters.map(c=>row(c.start,'<span class="duo">'+c.title+'<b>'+c.time+'m</b></span>')).join('')+row(checkCard,'Fund checklist')+row(planCard,'Investment plan template')+'</div><br><h3>Saved cards</h3>'+(state.marks.length?'<div class="stack">'+state.marks.map(i=>row(i,cards[i].title)).join('')+'</div>':small('Tap the bookmark icon on a card to save it here.'))+'<div class="duo"><button id="refs"><u>Sources</u></button><button id="reset"><u>Reset progress</u></button></div>'+small('Answers, bookmarks and progress stay in this browser when storage is available. Shared links include none of them.'));
  $('refs').onclick=sources;$('reset').onclick=()=>{if(confirm('Clear your answers, bookmarks, checklist and reading position here?')){try{localStorage.removeItem('fundscroll-v1')}catch{}location.replace(location.pathname+'?restart=1#card-1');location.reload()}}
 }
 $('menu').onclick=list;$('next').onclick=()=>current===cards.length-1?list():go(current+1);$('back').onclick=()=>go(current-1);$('home').onclick=()=>go(0,true);
 $('legal').onclick=()=>openDialog('Disclaimer',p('<strong>'+intro+'</strong>')+p('Fund Scroll provides general U.S. financial education. It does not consider your circumstances or recommend buying, selling or holding any security. The funds, allocations and trades illustrate concepts.')+p('All investments involve risk, including loss of principal. Hypothetical scenarios do not limit potential losses. Past performance does not guarantee future results.')+p('Check current prospectuses and discuss personal decisions with a qualified financial or tax professional.')+small('December 2026 edition'));
 const sec='https://www.investor.gov/introduction-investing/',bulletin=sec+'general-resources/news-alerts/alerts-bulletins/investor-bulletins/';
 function sources(){
-const refs=[['SEC · Asset allocation',sec+'getting-started/asset-allocation'],['SEC · Mutual funds and ETFs',bulletin+'characteristics-mutual-funds-exchange-traded-funds'],['SEC · Fees and expenses',bulletin+'mutual-fund-and-etf-fees-and-expenses-investor-bulletin'],['SEC · Bond risks',sec+'investing-basics/glossary/bond-funds-and-income-funds'],['SEC · Order types',sec+'investing-basics/how-stock-markets-work/types-orders'],['FDIC · Deposit coverage','https://www.fdic.gov/sites/default/files/2024-05/deposit-insurance-at-a-glance-english.pdf'],['TreasuryDirect · Bills','https://www.treasurydirect.gov/marketable-securities/treasury-bills/'],['IRS · Mutual funds and tax','https://www.irs.gov/faqs/capital-gains-losses-and-sale-of-home/mutual-funds-costs-distributions-etc/mutual-funds-costs-distributions-etc'],['S&P DJI · U.S. Persistence Scorecard, year-end 2025','https://www.spglobal.com/spdji/en/spiva/article/us-persistence-scorecard/'],...['SCHB','SWTSX','SCHG'].map(k=>['Schwab · '+k,schwab+k.toLowerCase()])];
+const refs=[...bonusRefs,['SEC · Asset allocation',sec+'getting-started/asset-allocation'],['SEC · Mutual funds and ETFs',bulletin+'characteristics-mutual-funds-exchange-traded-funds'],['SEC · Fees and expenses',bulletin+'mutual-fund-and-etf-fees-and-expenses-investor-bulletin'],['SEC · Bond risks',sec+'investing-basics/glossary/bond-funds-and-income-funds'],['SEC · Order types',sec+'investing-basics/how-stock-markets-work/types-orders'],['FDIC · Deposit coverage','https://www.fdic.gov/sites/default/files/2024-05/deposit-insurance-at-a-glance-english.pdf'],['TreasuryDirect · Bills','https://www.treasurydirect.gov/marketable-securities/treasury-bills/'],['IRS · Mutual funds and tax','https://www.irs.gov/faqs/capital-gains-losses-and-sale-of-home/mutual-funds-costs-distributions-etc/mutual-funds-costs-distributions-etc'],['S&P DJI · U.S. Persistence Scorecard, year-end 2025','https://www.spglobal.com/spdji/en/spiva/article/us-persistence-scorecard/'],...['SCHB','SWTSX','SCHG'].map(k=>['Schwab · '+k,schwab+k.toLowerCase()])];
 openDialog('Sources',p('The comparison uses Schwab’s quarter-end NAV results through September 30, 2026. Fees were checked in December 2026. Issuer pages update over time.')+'<div class="stack">'+refs.map(([t,u])=>'<a class="row" target="_blank" rel="noopener" href="'+u+'">'+t+'</a>').join('')+'</div>')
 }
 $('sources').onclick=sources;
